@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NEVUST BARBER - Reservas</title>
+  <style>
+    :root {
+      --bg-dark: #060912;
+      --card-bg: #0c101d;
+      --neon-cyan: #00e5ff;
+      --neon-purple: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #9fb0c7;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(0, 229, 255, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.22), transparent 50%);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 32px rgba(0, 229, 255, 0.18);
+    }
+
+    .marca {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+    }
+
+    .submarca {
+      margin: 4px 0 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+    }
+
+    .texto {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--neon-cyan);
+      background: linear-gradient(90deg, #0284c7 0%, #7e22ce 100%);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
+    }
+
+    .btn-secundario {
+      margin-top: 10px;
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #2b3a58;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 9px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .tip {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .estado {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 class="marca">NEVUST</h1>
+    <div class="submarca">BARBER</div>
+    <p class="texto">
+      El navegador interno de Instagram bloquea la agenda. Ábrela en Chrome o Safari para ver los horarios y reservar.
+    </p>
+
+    <a id="btnAbrir" class="btn" href="#" target="_blank" rel="noopener noreferrer">
+      Abrir agenda de reservas
+    </a>
+
+    <button type="button" class="btn-secundario" onclick="copiarEnlace()">
+      Copiar enlace directo
+    </button>
+
+    <div class="estado" id="estado"></div>
+    <p class="tip">
+      Si no se abre sola, toca los tres puntos de Instagram y elige <strong>Abrir en navegador externo</strong>.
+    </p>
+  </div>
+
+  <script>
+    const URL_AGENDA = "https://script.google.com/macros/s/AKfycbxj6bXaKkxS_ON3lwoOj0s2ZStOApfHP7xpaam6w-L74e8y-RaY9KSFtmsnyG-1XEouUA/exec";
+    const ua = navigator.userAgent || "";
+    const esInstagram = /Instagram/i.test(ua);
+
+    document.getElementById("btnAbrir").href = URL_AGENDA;
+
+    if (!esInstagram) {
+      window.location.replace(URL_AGENDA);
+    }
+
+    function copiarEnlace() {
+      const estado = document.getElementById("estado");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(URL_AGENDA)
+          .then(() => { estado.textContent = "Enlace copiado. Pégalo en tu navegador."; })
+          .catch(() => { estado.textContent = "Mantén presionado el botón para abrir."; });
+      } else {
+        estado.textContent = "Mantén presionado el botón para abrir.";
+      }
+    }
+  </script>
+</body>
+</html>
